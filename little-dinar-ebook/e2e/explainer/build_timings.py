@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cut the voice takes into phrases and lay them out with natural pauses.
 
-Usage: build_timings.py <work_dir> <take1.mp3> <take2.mp3> <take3.mp3>
+Usage: build_timings.py <work_dir> <take1.mp3> <take2.mp3> <take3.mp3> <take4.mp3>
 Writes <work_dir>/sNN.wav (one file per scene, pauses included) and timings.json next to this script.
 Each cut is moved to the quietest point between two phrases, and each phrase is trimmed to its speech,
 so the pauses in the result are the ones set below and not the ones the model happened to produce.

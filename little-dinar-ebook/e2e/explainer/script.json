@@ -5,7 +5,8 @@
   "takes": {
    "1": "voice-take-1.mp3 (the book walkthrough)",
    "2": "voice-take-2.mp3 (idea, channels, promotion, next steps)",
-   "3": "voice-take-3.mp3 (welcome and close)"
+   "3": "voice-take-3.mp3 (welcome and close)",
+   "4": "voice-take-4.mp3 (needs and wants)"
   }
  },
  "note": "Each phrase: [start, end] in the voice take (seconds, from the forced alignment), the Arabic words spoken, and the English caption.",
@@ -147,6 +148,105 @@
     ]
    ],
    "take": 1
+  },
+  {
+   "id": "w01",
+   "take": 4,
+   "tag": "[strong Kuwaiti accent] [curious]",
+   "phrases": [
+    [
+     0.082,
+     5.042,
+     "وقبل التسوّق، في صفحة تعلّم الطفل الفرق بين اللي يحتاجه واللي يبيه.",
+     "Before shopping, one page teaches the difference between a need and a want."
+    ],
+    [
+     5.202,
+     7.842,
+     "أربع أغراض، وكل غرض وياه موقف.",
+     "Four things, each with its own situation."
+    ]
+   ]
+  },
+  {
+   "id": "w02",
+   "take": 4,
+   "tag": "",
+   "phrases": [
+    [
+     7.882,
+     11.282,
+     "قلم رصاص، وما عنده ولا قلم، والمدرسة باچر…",
+     "A pencil. The child has none, and school starts tomorrow."
+    ],
+    [
+     11.362,
+     12.962,
+     "يختار: أحتاجه.",
+     "The child picks: I need it.",
+     0.9
+    ],
+    [
+     13.082,
+     15.042,
+     "والكتاب يشرح له ليش.",
+     "And the book explains why."
+    ]
+   ]
+  },
+  {
+   "id": "w03",
+   "take": 4,
+   "tag": "[pause] [strong Kuwaiti accent] [warmly]",
+   "phrases": [
+    [
+     15.202,
+     17.802,
+     "وقلم لامع للزينة، وهو عنده قلمين…",
+     "A glittery pencil, and the child already has two pencils.",
+     0.9
+    ],
+    [
+     18.002,
+     22.162,
+     "إذا اختار غلط، الكتاب يقول له بهدوء: خلنا نفكّر مرة ثانية.",
+     "After a wrong pick, the book says calmly: let's think again.",
+     0.8
+    ],
+    [
+     22.242,
+     24.562,
+     "هذا شي يبيه، مو شي يحتاجه.",
+     "This one is a want. The child can write without it."
+    ]
+   ]
+  },
+  {
+   "id": "w04",
+   "take": 4,
+   "tag": "",
+   "phrases": [
+    [
+     24.642,
+     27.122,
+     "قارورة ماي بيوم حار… يحتاجها.",
+     "A water bottle on a hot day: a need.",
+     0.8
+    ],
+    [
+     27.202,
+     29.162,
+     "وسيارة لعبة… يبيها.",
+     "A toy car: a want.",
+     0.9
+    ],
+    [
+     29.202,
+     33.02,
+     "والرغبة مو غلط… بس نبدأ باللي نحتاجه، ونجمّع حق الباقي.",
+     "Wanting is fine. We start with what we need and save for the rest."
+    ]
+   ]
   },
   {
    "id": "s05",

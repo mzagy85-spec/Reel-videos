@@ -168,9 +168,9 @@ pres.addSection({ title: 'The idea' });
   text(s, 'Click the picture to play. Arabic narration with English captions. The voice is an AI clone of the presenter\u2019s voice.', { x: 0.6, y: 6.25, w: 8.0, h: 0.5, fontSize: 12, color: C.accent6, objectName: 'Video note' });
   card(s, 8.9, 1.6, 3.85, 4.5, 'Chapters card');
   text(s, 'In the video', { x: 9.15, y: 1.75, w: 3.4, h: 0.36, fontSize: 16, bold: true, color: C.text2, objectName: 'Chapters heading' });
-  const ch = [['i01', 'Welcome and the idea'], ['s02', 'What a child opens'], ['s05', 'Shopping within a budget, step by step'], ['s10', 'The Money Journey Map, step by step'], ['s14', 'The other pages'], ['s20', 'Safe by design'], ['n02', 'Where families find it'], ['n03', 'How we promote it'], ['n04', 'Next steps']];
+  const ch = [['i01', 'Welcome and the idea'], ['s02', 'What a child opens'], ['w01', 'Needs and wants, step by step'], ['s05', 'Shopping budget, step by step'], ['s10', 'Money Journey Map, step by step'], ['s14', 'The other pages'], ['s20', 'Safe by design'], ['n02', 'Where families find it'], ['n03', 'How we promote it'], ['n04', 'Next steps']];
   ch.forEach(([id, label], i) => {
-    const y = 2.22 + i * 0.41;
+    const y = 2.2 + i * 0.38;
     text(s, mmss(Math.max(0, at[id] - 1)), { x: 9.15, y, w: 0.62, h: 0.34, fontSize: 12.5, bold: true, color: C.accent1, objectName: `Chapter ${i + 1} time` });
     text(s, label, { x: 9.8, y, w: 2.85, h: 0.38, fontSize: 12.5, objectName: `Chapter ${i + 1}` });
   });
@@ -179,7 +179,7 @@ pres.addSection({ title: 'The idea' });
 
 // ---------- How a child uses it ----------
 pres.addSection({ title: 'How a child uses it' });
-divider('How a child uses it', 'HOW A CHILD USES IT', 'Two pages, step by step', 'What the child sees, what they tap, and what the book says back. Screens are from the Arabic book.');
+divider('How a child uses it', 'HOW A CHILD USES IT', 'Three pages, step by step', 'What the child sees, what they tap, and what the book says back. Screens are from the Arabic book.');
 {
   const s = content('How a child uses it', 'INSIDE THE BOOK', 'What a child opens');
   const h = 5.15;
@@ -195,28 +195,42 @@ divider('How a child uses it', 'HOW A CHILD USES IT', 'Two pages, step by step',
   s.addNotes('The book has fifteen pages in Arabic and English. Hessa and Hamad lead the story, and neo is with them. On the first page the child meets the neo account. One tap changes the language and nothing is lost.');
 }
 {
-  const s = content('How a child uses it', 'FEATURE 1 OF 2 \u00B7 PAGE 7 \u00B7 STEPS 1 TO 3', 'Shopping within a budget');
+  const s = content('How a child uses it', 'FEATURE 1 OF 3 \u00B7 PAGE 4 \u00B7 STEPS 1 TO 3', 'Need it or want it?');
+  step(s, 0, 1, 'needs1.jpg', 'Four things, four situations', 'A pencil, a glittery pencil, a water bottle and a toy car. Each card says what is going on.', 'Page 4: four item cards, each with a short situation; the pencil card is open with two buttons');
+  step(s, 1, 2, 'needs2.jpg', 'Read, then choose', 'No pencil, and school starts tomorrow. The child taps \u201CNeed\u201D and the book explains why.', 'Page 4: the pencil is marked as a need and a line below explains why');
+  step(s, 2, 3, 'needs3.jpg', 'A wrong pick? Look again', 'The glittery pencil is not a need: the child already has two. The book repeats the situation and asks them to think again.', 'Page 4: a hint repeats the situation for the glittery pencil');
+  s.addNotes('Before the shopping page, one page teaches the difference between a need and a want. There are four things and each comes with a situation. A pencil, when the child has none and school is tomorrow: they choose need, and the book explains why. A glittery pencil when they already have two: if they pick wrong, the book calmly says let us think again.');
+}
+{
+  const s = content('How a child uses it', 'FEATURE 1 OF 3 \u00B7 PAGE 4 \u00B7 STEPS 4 AND 5', 'Wanting is fine, needs come first');
+  step(s, 0, 4, 'needs4.jpg', 'Then the last two', 'A water bottle on a hot school day is a need. A toy car for break time is a want.', 'Page 4: all four items are sorted, two needs and two wants');
+  step(s, 1, 5, 'needs5.jpg', 'Why it matters', 'Wanting something is not wrong. When money is limited, we start with what we need.', 'Page 4: the Tell me more panel is open and explains that wanting is not wrong');
+  takeaway(s, 2, 'Needs first, wants can wait', ['The situation decides: the same pencil can be a need or a want.', 'A wrong pick gets a hint, and the child tries again.', 'A want is something to save for.'], 'The shopping page builds on this: list items go in first, extras later.');
+  s.addNotes('A water bottle on a hot day is a need. A toy car is a want. And wanting is not wrong. We start with what we need and save for the rest.');
+}
+{
+  const s = content('How a child uses it', 'FEATURE 2 OF 3 \u00B7 PAGE 7 \u00B7 STEPS 1 TO 3', 'Shopping within a budget');
   step(s, 0, 1, 'shop1.jpg', 'One dinar in the wallet', 'The child has 1.000 KD and a shopping list: a notebook and a pencil.', 'Page 7: the wallet shows one dinar; the two list items are outlined');
   step(s, 1, 2, 'shop2.jpg', 'Tap to fill the basket', 'Notebook 350 fils, pencil 250 fils. The basket bar shows a total of 600 fils.', 'Page 7: two items added, the basket total is 600 fils');
   step(s, 2, 3, 'shop3.jpg', 'Add stickers and go over', 'Stickers cost 500 fils. The total is 100 fils over, so the Pay button locks.', 'Page 7: the total is 1.100 KD and the Pay button is locked');
   s.addNotes('On this page the child has one dinar and a list with a notebook and a pencil. They tap to put items in the basket and the total is 600 fils. Then they add stickers. Now the total is 100 fils over budget and the Pay button locks.');
 }
 {
-  const s = content('How a child uses it', 'FEATURE 1 OF 2 \u00B7 PAGE 7 \u00B7 STEPS 4 AND 5', 'The book explains, the child fixes it');
+  const s = content('How a child uses it', 'FEATURE 2 OF 3 \u00B7 PAGE 7 \u00B7 STEPS 4 AND 5', 'The book explains, the child fixes it');
   step(s, 0, 4, 'shop4.jpg', 'A calm hint, never \u201Cwrong\u201D', 'The book names the gap and offers a way out: put the stickers back, or leave them for later.', 'Page 7: a hint explains that the total is 100 fils more than the wallet');
   step(s, 1, 5, 'shop5.jpg', 'Put back, then pay', 'The child removes the stickers and pays. 400 fils stay in the wallet.', 'Page 7: paid 600 fils, 400 fils left');
   takeaway(s, 2, 'A budget is a limit you can see', ['What is on the list goes in first. Extras wait.', 'Going over can be fixed, and nobody is told off.', 'Money left over shows up in the wallet.'], 'No timer and no score. Every child reaches the end of the page.');
   s.addNotes('There is no "wrong" here. The book explains calmly: put the stickers back or leave them for another time. The child puts them back and pays, and 400 fils are left. That is how a child learns what a budget means.');
 }
 {
-  const s = content('How a child uses it', 'FEATURE 2 OF 2 \u00B7 PAGE 9 \u00B7 STEPS 1 TO 3', 'The Money Journey Map');
+  const s = content('How a child uses it', 'FEATURE 3 OF 3 \u00B7 PAGE 9 \u00B7 STEPS 1 TO 3', 'The Money Journey Map');
   step(s, 0, 1, 'map1.jpg', 'A neighbourhood in six pieces', 'Kuwait Towers, the waterfront, the co-op, the park, home and the bank wait in a tray.', 'Page 9: an empty map with six pieces in a tray below it');
   step(s, 1, 2, 'map2.jpg', 'Tap a piece, then its place', 'A wrong place sends the piece back to the tray. Nothing is lost.', 'Page 9: the bank is placed; the home piece went back to the tray');
   step(s, 2, 3, 'map3b.jpg', 'Or drag it', 'Tap, drag and keyboard all work, so the game suits phones, tablets and laptops.', 'Page 9: the Kuwait Towers piece is picked up for dragging');
-  s.addNotes('The second feature is a map game. A Kuwaiti neighbourhood is cut into six pieces. The child taps a piece and then taps its place. A wrong place just sends the piece back. Pieces can be dragged too.');
+  s.addNotes('The third feature is a map game. A Kuwaiti neighbourhood is cut into six pieces. The child taps a piece and then taps its place. A wrong place just sends the piece back. Pieces can be dragged too.');
 }
 {
-  const s = content('How a child uses it', 'FEATURE 2 OF 2 \u00B7 PAGE 9 \u00B7 STEPS 4 AND 5', 'Help when stuck, then three missions');
+  const s = content('How a child uses it', 'FEATURE 3 OF 3 \u00B7 PAGE 9 \u00B7 STEPS 4 AND 5', 'Help when stuck, then three missions');
   step(s, 0, 4, 'map4.jpg', 'Stuck? Ask for help', 'One button, and the book places a piece for the child.', 'Page 9: the help button was used and two more pieces are in place');
   step(s, 1, 5, 'map5.jpg', 'Three money missions', 'Plan a savings goal at home. Compare prices at the co-op. Deposit at the bank, with a parent.', 'Page 9: three missions, each answered with a place on the map');
   takeaway(s, 2, 'Every money task has a place', ['Planning starts at home.', 'Prices get compared at the co-op.', 'The bank is where money is kept safe, with a parent.'], 'The bank shows up as one stop among places the child already knows.');
@@ -236,7 +250,7 @@ divider('How a child uses it', 'HOW A CHILD USES IT', 'Two pages, step by step',
     text(s, h, { x: x + 0.95, y: y + 1.66, w: w - 1.05, h: 0.3, fontSize: 12, bold: true, color: C.text2, valign: 'middle', objectName: `Page ${n} heading` });
     text(s, t, { x: x + 0.15, y: y + 2.0, w: w - 0.3, h: 0.44, fontSize: 10.5, objectName: `Page ${n} text` });
   });
-  text(s, 'Pages 2, 4, 8 and 13 follow the same pattern: a short story, one activity, and feedback that explains why.', { x: 0.6, y: 6.72, w: 11.5, h: 0.26, fontSize: 11, color: C.accent6, objectName: 'Footnote' });
+  text(s, 'Pages 2, 8 and 13 follow the same pattern: a short story, one activity, and feedback that explains why.', { x: 0.6, y: 6.72, w: 11.5, h: 0.26, fontSize: 11, color: C.accent6, objectName: 'Footnote' });
   s.addNotes('The rest of the pages each have an activity too. Counting tokens into one dinar, sharing money between spending, saving and helping, saving each week toward a goal, deposits and withdrawals, the neo debit card, a practice message that asks for a code, a crossword, and at the end a habit and a Money Explorer card.');
 }
 

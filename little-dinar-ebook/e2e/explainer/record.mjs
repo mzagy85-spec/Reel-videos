@@ -223,13 +223,19 @@ const PART_INSIDE = { kicker: 'Inside the book', title: 'What a child opens', ar
   { h: 'neo, the Gulf Bank character, helps', s: 'He explains and gives hints' },
   { h: 'The neo account, on the first page', s: 'A savings account for children, opened by a parent' },
   { h: 'One tap switches language', s: 'Everything the child did is kept' }] };
-const PART_SHOP = { kicker: 'Feature 1 · Page 7, step by step', title: 'Shopping within a budget', ar: 'أتسوّق ضمن ميزانيتي', items: [
+const PART_NEEDS = { kicker: 'Feature 1 · Page 4, step by step', title: 'Need it or want it?', ar: 'أحتاجه أم أرغب فيه؟', items: [
+  { h: 'Four things, each with a situation', s: 'A pencil, a glittery pencil, a water bottle, a toy car' },
+  { h: 'Read the situation, then choose', s: 'No pencil and school starts tomorrow: a need' },
+  { h: 'A wrong pick gets a second look', s: 'Two pencils already, so the glittery one is a want' },
+  { h: 'Then the last two', s: 'Water on a hot day: a need. A toy car: a want' },
+  { h: 'Wanting is fine', s: 'Needs come first. Save for the rest' }] };
+const PART_SHOP = { kicker: 'Feature 2 · Page 7, step by step', title: 'Shopping within a budget', ar: 'أتسوّق ضمن ميزانيتي', items: [
   { h: 'One dinar in the wallet', s: 'The list says: a notebook and a pencil' },
   { h: 'Tap to put items in the basket', s: 'Notebook 350 + pencil 250 = 600 fils' },
   { h: 'Add stickers: over budget', s: '100 fils too much, so Pay locks' },
   { h: 'A calm hint, never "wrong"', s: 'Put the stickers back, or leave them for later' },
   { h: 'Put back, then pay', s: '400 fils are left' }] };
-const PART_MAP = { kicker: 'Feature 2 · Page 9, step by step', title: 'The Money Journey Map', ar: 'خريطة رحلة المال', items: [
+const PART_MAP = { kicker: 'Feature 3 · Page 9, step by step', title: 'The Money Journey Map', ar: 'خريطة رحلة المال', items: [
   { h: 'A neighbourhood in six pieces', s: 'Kuwait Towers, the co-op, the bank, home and more' },
   { h: 'Tap a piece, tap its place', s: 'A wrong place sends it back. Nothing is lost' },
   { h: 'Or drag the piece', s: 'Tap, drag and keyboard all work' },
@@ -283,9 +289,40 @@ await scene('s04', { setup: async () => { await unring(); await reveal('.cover',
   [P(1, -0.7), () => tap('.topbar .lang-btn')],
 ]);
 
-// 3. Feature 1: the shopping page, step by step.
+// 3. Feature 1: needs and wants, step by step.
+const sortBtn = (kind) => `.needs .item-card.is-active .btn-sort.${kind}`;
+const situation = (n) => `.needs .item-card:nth-child(${n}) .item-select`;
+await scene('w01', { pre: 0.7, setup: async () => {
+  await card({ k: 'Feature 1 of 3 · step by step', a: 'أحتاجه أم أرغب فيه؟', t: 'Need it or want it?', s: 'Page 4 of 15' });
+  await sleep(0.45); await part(PART_NEEDS); await go(4); await reveal('.needs', 250, true);
+} }, (P) => [
+  [P(1, -1.5), uncard],
+  [P(1, -0.1), async () => { await step(1); await ring('.needs .item-cards', 4); }],
+]);
+await scene('w02', { pre: 0.9 }, (P) => [
+  [-0.3, async () => { await step(2); await ring(situation(1), 2); }],
+  [P(1, -0.55), async () => { await unring(); await tap(sortBtn('need')); }],
+  [P(2, -0.1), () => ring('.needs .feedback', 4)],
+]);
+await scene('w03', { pre: 0.9 }, (P) => [
+  [-0.3, async () => { await step(3); await ring(situation(2), 2); }],
+  // A wrong pick first: the book answers with the situation again, and nothing is marked wrong.
+  [P(1, -0.75), async () => { await unring(); await tap(sortBtn('need')); }],
+  [P(1, 1.5), () => ring('.needs .feedback', 4)],
+  [P(2, -0.7), async () => { await unring(); await tap(sortBtn('want')); }],
+  [P(2, 0.9), () => ring('.needs .feedback', 4)],
+]);
+await scene('w04', { pre: 0.9, post: 0.9 }, (P) => [
+  [-0.3, async () => { await unring(); await step(4); }],
+  [P(0, 0.75), () => tap(sortBtn('need'))],
+  [P(1, 0.35), () => tap(sortBtn('want'))],
+  [P(2, -0.35), async () => { await step(5); await tap('.explain summary'); await ring('.explain', 4); }],
+  [P(2, 3.2), async () => { await st(() => { stage.step(99); stage.hideCursor(); }); }],
+]);
+
+// 4. Feature 2: the shopping page, step by step.
 await scene('s05', { pre: 0.7, setup: async () => {
-  await card({ k: 'Feature 1 of 2 · step by step', a: 'أتسوّق ضمن ميزانيتي', t: 'Shopping within a budget', s: 'Page 7 of 15' });
+  await card({ k: 'Feature 2 of 3 · step by step', a: 'أتسوّق ضمن ميزانيتي', t: 'Shopping within a budget', s: 'Page 7 of 15' });
   await sleep(0.45); await part(PART_SHOP); await go(7);
 } }, (P) => [
   [P(1, -1.25), uncard],
@@ -313,9 +350,9 @@ await scene('s09', { pre: 0.9, post: 0.9 }, (P) => [
   [P(2), () => st(() => { stage.step(99); stage.hideCursor(); })],
 ]);
 
-// 4. Feature 2: the map game, step by step.
+// 5. Feature 3: the map game, step by step.
 await scene('s10', { pre: 0.7, setup: async () => {
-  await card({ k: 'Feature 2 of 2 · step by step', a: 'خريطة رحلة المال', t: 'The Money Journey Map', s: 'Page 9 of 15' });
+  await card({ k: 'Feature 3 of 3 · step by step', a: 'خريطة رحلة المال', t: 'The Money Journey Map', s: 'Page 9 of 15' });
   await sleep(0.45); await part(PART_MAP); await go(9); await reveal('.map-stage', 78, true);
 } }, (P) => [
   [P(1, -0.7), uncard],

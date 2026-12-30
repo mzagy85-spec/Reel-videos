@@ -202,6 +202,140 @@
    ]
   },
   {
+   "id": "w01",
+   "dur": 7.752,
+   "phrases": [
+    {
+     "t": 0.0,
+     "dur": 4.702,
+     "ar": "وقبل التسوّق، في صفحة تعلّم الطفل الفرق بين اللي يحتاجه واللي يبيه.",
+     "en": "Before shopping, one page teaches the difference between a need and a want.",
+     "src": [
+      0.0,
+      4.702
+     ]
+    },
+    {
+     "t": 5.322,
+     "dur": 2.43,
+     "ar": "أربع أغراض، وكل غرض وياه موقف.",
+     "en": "Four things, each with its own situation.",
+     "src": [
+      5.047,
+      7.477
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w02",
+   "dur": 7.56,
+   "phrases": [
+    {
+     "t": 0.0,
+     "dur": 3.235,
+     "ar": "قلم رصاص، وما عنده ولا قلم، والمدرسة باچر…",
+     "en": "A pencil. The child has none, and school starts tomorrow.",
+     "src": [
+      7.837,
+      11.072
+     ]
+    },
+    {
+     "t": 3.655,
+     "dur": 1.4,
+     "ar": "يختار: أحتاجه.",
+     "en": "The child picks: I need it.",
+     "src": [
+      11.307,
+      12.707
+     ]
+    },
+    {
+     "t": 5.955,
+     "dur": 1.605,
+     "ar": "والكتاب يشرح له ليش.",
+     "en": "And the book explains why.",
+     "src": [
+      13.032,
+      14.637
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w03",
+   "dur": 10.145,
+   "phrases": [
+    {
+     "t": 0.0,
+     "dur": 2.57,
+     "ar": "وقلم لامع للزينة، وهو عنده قلمين…",
+     "en": "A glittery pencil, and the child already has two pencils.",
+     "src": [
+      15.102,
+      17.672
+     ]
+    },
+    {
+     "t": 3.47,
+     "dur": 3.84,
+     "ar": "إذا اختار غلط، الكتاب يقول له بهدوء: خلنا نفكّر مرة ثانية.",
+     "en": "After a wrong pick, the book says calmly: let's think again.",
+     "src": [
+      17.952,
+      21.792
+     ]
+    },
+    {
+     "t": 8.11,
+     "dur": 2.035,
+     "ar": "هذا شي يبيه، مو شي يحتاجه.",
+     "en": "This one is a want. The child can write without it.",
+     "src": [
+      22.107,
+      24.142
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w04",
+   "dur": 9.753,
+   "phrases": [
+    {
+     "t": 0.0,
+     "dur": 2.305,
+     "ar": "قارورة ماي بيوم حار… يحتاجها.",
+     "en": "A water bottle on a hot day: a need.",
+     "src": [
+      24.547,
+      26.852
+     ]
+    },
+    {
+     "t": 3.105,
+     "dur": 2.005,
+     "ar": "وسيارة لعبة… يبيها.",
+     "en": "A toy car: a want.",
+     "src": [
+      27.147,
+      29.152
+     ]
+    },
+    {
+     "t": 6.01,
+     "dur": 3.743,
+     "ar": "والرغبة مو غلط… بس نبدأ باللي نحتاجه، ونجمّع حق الباقي.",
+     "en": "Wanting is fine. We start with what we need and save for the rest.",
+     "src": [
+      29.162,
+      32.905
+     ]
+    }
+   ]
+  },
+  {
    "id": "s05",
    "dur": 6.202,
    "phrases": [

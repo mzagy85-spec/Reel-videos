@@ -11,7 +11,7 @@
 
 ## Pitch deck
 
-- `build-pitch-deck.cjs` generates `../Little-Dinar-Journey-pitch.pptx` (17 slides): the idea, the embedded pitch video, two interactive pages step by step, the other pages, where families find the book, how we promote it, safety, what is ready and what is not, and next steps.
+- `build-pitch-deck.cjs` generates `../Little-Dinar-Journey-pitch.pptx` (19 slides): the idea, the embedded pitch video, three interactive pages step by step (needs and wants, shopping, the map), the other pages, where families find the book, how we promote it, safety, what is ready and what is not, and next steps.
 - `pitch/` holds its images: frames of the Arabic book cropped from the recorded take, three mock-ups, logos and icons.
 - Run it with `NODE_PATH=<pptxgenjs 3.12.0>/node_modules APPLY_THEME=<pptx skill>/scripts/apply_theme.js node build-pitch-deck.cjs <pitch-video.mp4> <run.json> <out.pptx>`. `run.json` comes from `e2e/explainer/record.mjs` and supplies the chapter times on slide 3.
 - The deck and the video are kept out of this public repository by `.gitignore`.
