@@ -13,7 +13,7 @@ This folder builds `docs/presentation/explainer/Little-Dinar-Journey-pitch-video
 | 2:19 | Feature 3, step by step: the Money Journey Map (page 9) |
 | 2:55 | The other pages, one activity each |
 | 3:49 | Safe by design |
-| 3:58 | Where families find it (proposal) |
+| 3:59 | Where families find it (proposal) |
 | 4:26 | How we promote it (proposal) |
 | 4:49 | Next steps, then the close |
 
@@ -47,5 +47,6 @@ The voice audio, the finished videos and the pitch deck are not in this reposito
 ## What was checked, and what was not
 
 - Checked: the recorder logged a start time for all 29 scenes and the mix places each scene's audio at that time, captions in the new needs-and-wants section match the phrase being spoken, the recorder reported no late cues, the final mix measures -14.7 LUFS with a true peak of -2.7 dBFS.
+- The take was recorded again after a fix to the book: in Arabic the picture of a dragged map piece was drawn away from the pointer. The drag step now shows the piece under the pointer.
 - Not checked: how the voice sounds. The audio was never listened to during production, so the accent and the pronunciation of each line need one listen by a Kuwaiti speaker before the video is shown.
 - The channels and next steps in the video are proposals. The QR code on screen is a drawing and does not encode anything.
