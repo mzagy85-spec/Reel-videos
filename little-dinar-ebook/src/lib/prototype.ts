@@ -31,6 +31,6 @@ export function resolvePage(from: number, target: number, total: number, list: r
 }
 
 export const prototypeCopy = {
-  banner: { ar: 'نسخة تجريبية · {n} صفحات من 15', en: 'Prototype · {n} of 15 pages' },
+  banner: { ar: 'نسخة تجريبية داخلية · {n} صفحات من 15', en: 'Internal prototype · {n} of 15 pages' },
   fullBook: { ar: 'في الكتاب الكامل', en: 'In the full book' },
 } as const;

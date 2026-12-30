@@ -13,7 +13,7 @@ The file is a build product, so it is not in this repository. Build it with `npm
 | 7, shopping within a budget | Fill the basket, go over one dinar, read the hint, put an item back, pay. |
 | 9, the Money Journey Map | Drag a piece onto the map with a finger, or tap a piece and then tap its place. |
 
-Arabic is the default. The page counter still reads "of 15" and the contents list shows all fifteen titles, with the eleven that are left out marked "in the full book". A strip under the top bar says it is a prototype.
+Arabic is the default. The page counter still reads "of 15" and the contents list shows all fifteen titles, with the eleven that are left out marked "in the full book". A strip under the top bar says it is an internal prototype.
 
 Switching language keeps the page and whatever was done on it. Nothing is saved between visits, so every demo starts at the cover.
 
