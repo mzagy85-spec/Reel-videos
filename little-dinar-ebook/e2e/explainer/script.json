@@ -1,0 +1,689 @@
+{
+ "voice": {
+  "voice_name": "Mahdi Reviews simple",
+  "model_id": "eleven_v4",
+  "takes": {
+   "1": "voice-take-1.mp3 (the book walkthrough)",
+   "2": "voice-take-2.mp3 (idea, channels, promotion, next steps)",
+   "3": "voice-take-3.mp3 (welcome and close)"
+  }
+ },
+ "note": "Each phrase: [start, end] in the voice take (seconds, from the forced alignment), the Arabic words spoken, and the English caption.",
+ "scenes": [
+  {
+   "id": "i01",
+   "take": 3,
+   "tag": "[strong Kuwaiti accent] [warmly]",
+   "phrases": [
+    [
+     0.082,
+     2.642,
+     "السلام عليكم، وحياكم الله جميعًا.",
+     "Peace be upon you, and welcome, everyone."
+    ],
+    [
+     2.802,
+     5.002,
+     "أول شي، أشكركم على وقتكم.",
+     "First, thank you for your time.",
+     1.0
+    ],
+    [
+     5.202,
+     7.362,
+     "اليوم حاب أعرض عليكم فكرة يديدة…",
+     "Today I'd like to show you a new idea."
+    ],
+    [
+     7.522,
+     9.802,
+     "اسمها «رحلة الدينار الصغير».",
+     "It's called The Little Dinar Journey."
+    ],
+    [
+     10.002,
+     14.762,
+     "كتاب تفاعلي من بنك الخليج، يعلّم اليهال شلون يتعاملون ويا الفلوس.",
+     "An interactive book from Gulf Bank that teaches children how to handle money."
+    ]
+   ]
+  },
+  {
+   "id": "n01",
+   "take": 2,
+   "tag": "[strong Kuwaiti accent] [warmly]",
+   "phrases": [
+    [
+     0.082,
+     1.082,
+     "الفكرة بسيطة.",
+     "The idea is simple."
+    ],
+    [
+     1.282,
+     3.522,
+     "اليهال يتعاملون ويا الفلوس من صغرهم…",
+     "Children deal with money from an early age."
+    ],
+    [
+     3.682,
+     6.722,
+     "العيدية، والمصروف، والشراء من التلفون.",
+     "Eid money, pocket money, and buying things on a phone."
+    ],
+    [
+     6.962,
+     12.002,
+     "وإحنا نبي نعلّمهم بطريقة يحبونها: قصة، وألعاب، وتجربة بإيدهم.",
+     "We want to teach them in a way they enjoy: a story, games and hands-on practice."
+    ],
+    [
+     12.082,
+     16.562,
+     "الكتاب حق اليهال من سبع لين إحدعش سنة، ويخلص بثلث ساعة تقريبًا.",
+     "The book is for ages 7 to 11 and takes about twenty minutes."
+    ]
+   ]
+  },
+  {
+   "id": "s02",
+   "tag": "[pause] [strong Kuwaiti accent]",
+   "phrases": [
+    [
+     8.642,
+     11.682,
+     "الكتاب خمسطعش صفحة، بالعربي والإنجليزي.",
+     "The book has 15 pages, in Arabic and English."
+    ],
+    [
+     11.762,
+     13.762,
+     "والطفل يمشي فيه ويا حصة وحمد…",
+     "The child follows Hessa and Hamad through it."
+    ],
+    [
+     13.842,
+     16.242,
+     "ومعاهم neo، شخصية بنك الخليج.",
+     "With them is neo, the Gulf Bank character."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s03",
+   "tag": "",
+   "phrases": [
+    [
+     16.282,
+     18.882,
+     "ومن أول صفحة، يتعرّف على حساب neo…",
+     "On the first page the child meets the neo account."
+    ],
+    [
+     18.962,
+     21.762,
+     "حساب توفير حق اليهال، يفتحه ولي الأمر.",
+     "A savings account for children, opened by a parent."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s04",
+   "tag": "",
+   "phrases": [
+    [
+     21.842,
+     24.802,
+     "وبضغطة وحدة، يتحوّل الكتاب كله إنجليزي…",
+     "One tap turns the whole book into English."
+    ],
+    [
+     24.922,
+     27.842,
+     "ويرجع عربي، وكل اللي سوّاه الطفل محفوظ.",
+     "And back to Arabic. Everything the child did is kept."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s05",
+   "tag": "[pause] [strong Kuwaiti accent] [curious]",
+   "phrases": [
+    [
+     28.052,
+     30.324,
+     "خلنا نشوف صفحة التسوّق، خطوة خطوة.",
+     "Let's look at the shopping page, step by step."
+    ],
+    [
+     30.404,
+     31.924,
+     "الطفل عنده دينار واحد…",
+     "The child has one dinar."
+    ],
+    [
+     32.004,
+     33.764,
+     "وقائمته فيها دفتر وقلم.",
+     "The shopping list: a notebook and a pencil."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s06",
+   "tag": "",
+   "phrases": [
+    [
+     33.804,
+     36.404,
+     "أول شي، يحط الدفتر والقلم بالسلة.",
+     "First, the notebook and the pencil go in the basket."
+    ],
+    [
+     36.524,
+     38.084,
+     "المجموع ستمية فلس.",
+     "The total is 600 fils."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s07",
+   "tag": "",
+   "phrases": [
+    [
+     38.164,
+     39.604,
+     "عقب يضيف الملصقات…",
+     "Then the child adds stickers."
+    ],
+    [
+     39.684,
+     43.844,
+     "وهني المجموع يزيد على ميزانيته بمية فلس، وزر الدفع ينقفل.",
+     "Now the total is 100 fils over budget, and the Pay button locks."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s08",
+   "tag": "",
+   "phrases": [
+    [
+     43.924,
+     45.284,
+     "الكتاب ما يقول له غلط.",
+     "The book never says \"wrong\"."
+    ],
+    [
+     45.364,
+     49.044,
+     "يشرح له بهدوء: رجّع الملصقات، أو خلّها حق مرة ثانية.",
+     "It explains calmly: put the stickers back, or leave them for another time."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s09",
+   "tag": "",
+   "phrases": [
+    [
+     49.124,
+     50.964,
+     "يرجّع الملصقات، ويدفع…",
+     "The child puts the stickers back and pays."
+    ],
+    [
+     51.004,
+     52.804,
+     "ويبقى عنده أربعمية فلس.",
+     "400 fils are left."
+    ],
+    [
+     52.924,
+     55.044,
+     "وجذي يفهم شنو يعني ميزانية.",
+     "That is how a child learns what a budget means."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s10",
+   "tag": "[pause] [strong Kuwaiti accent] [excited]",
+   "phrases": [
+    [
+     55.128,
+     58.328,
+     "الحين أحلى شي: لعبة خريطة رحلة المال.",
+     "Now the best part: the Money Journey Map game."
+    ],
+    [
+     58.408,
+     60.568,
+     "فريج كويتي، مقسّم ست قطع.",
+     "A Kuwaiti neighbourhood, cut into six pieces."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s11",
+   "tag": "",
+   "phrases": [
+    [
+     60.688,
+     61.768,
+     "الطفل يختار قطعة…",
+     "The child picks a piece."
+    ],
+    [
+     61.848,
+     62.968,
+     "ويحطها بمكانها.",
+     "And puts it in its place."
+    ],
+    [
+     63.008,
+     66.328,
+     "وإذا حطها بمكان غلط، ترجع له، وماكو أي خسارة.",
+     "A wrong place just sends the piece back. Nothing is lost."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s12",
+   "tag": "",
+   "phrases": [
+    [
+     66.408,
+     68.248,
+     "ويقدر بعد يسحب القطعة سحب.",
+     "Pieces can be dragged too."
+    ],
+    [
+     68.288,
+     70.008,
+     "وإذا احتار، يطلب مساعدة…",
+     "If the child is stuck, they ask for help."
+    ],
+    [
+     70.128,
+     71.608,
+     "والكتاب يحط له قطعة.",
+     "And the book places a piece for them."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s13",
+   "tag": "",
+   "phrases": [
+    [
+     71.688,
+     74.248,
+     "ولما تكتمل الخريطة، تبدأ المهمات.",
+     "When the map is complete, the missions begin.",
+     0.9
+    ],
+    [
+     74.328,
+     76.088,
+     "وين نخطط حق هدف الادخار؟",
+     "Where do we plan a savings goal?"
+    ],
+    [
+     76.168,
+     76.888,
+     "بالبيت.",
+     "At home."
+    ],
+    [
+     76.928,
+     78.168,
+     "وين نقارن الأسعار؟",
+     "Where do we compare prices?"
+    ],
+    [
+     78.248,
+     79.048,
+     "بالجمعية.",
+     "At the co-op."
+    ],
+    [
+     79.128,
+     80.488,
+     "ووين نودع الفلوس؟",
+     "And where do we deposit money?"
+    ],
+    [
+     80.568,
+     82.328,
+     "بالبنك، ويا ولي الأمر.",
+     "At the bank, with a parent."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s14",
+   "tag": "[pause] [strong Kuwaiti accent] [warmly]",
+   "phrases": [
+    [
+     82.411,
+     84.411,
+     "وباقي الصفحات على نفس الأسلوب.",
+     "The other pages work the same way."
+    ],
+    [
+     84.491,
+     87.371,
+     "يعدّ الطفل عشر قطع، كل قطعة مية فلس…",
+     "The child counts ten tokens of 100 fils each.",
+     1.2
+    ],
+    [
+     87.451,
+     89.291,
+     "ويكتشف إنها دينار واحد.",
+     "And finds they make one dinar."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s15",
+   "tag": "",
+   "phrases": [
+    [
+     89.331,
+     92.251,
+     "يوزّع فلوسه بين الصرف والادخار والمساعدة…",
+     "They share money between spending, saving and helping.",
+     1.9
+    ],
+    [
+     92.371,
+     95.051,
+     "ويدّخر كل أسبوع، لين يوصل حق هدفه.",
+     "And save every week until they reach their goal."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s16",
+   "tag": "",
+   "phrases": [
+    [
+     95.131,
+     97.931,
+     "ويشوف شلون الإيداع والسحب يغيّرون الرصيد.",
+     "They see how deposits and withdrawals change the balance.",
+     1.6
+    ],
+    [
+     97.971,
+     100.091,
+     "و neo يعرّفه على بطاقة السحب…",
+     "neo introduces the debit card."
+    ],
+    [
+     100.131,
+     102.171,
+     "وإن الدفع فيها ينقص من رصيده.",
+     "Paying with it lowers the balance."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s17",
+   "tag": "",
+   "phrases": [
+    [
+     102.251,
+     103.931,
+     "ويتعلّم يحمي معلوماته.",
+     "They learn to protect their information."
+    ],
+    [
+     103.971,
+     106.011,
+     "إذا وصلته رسالة تطلب رمز سري…",
+     "If a message asks for a secret code,"
+    ],
+    [
+     106.051,
+     108.011,
+     "يوقف، ويخبّر ولي أمره.",
+     "they stop and tell a parent."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s18",
+   "tag": "",
+   "phrases": [
+    [
+     108.091,
+     112.171,
+     "وبالأخير، لعبة الكلمات المتقاطعة تراجع وياه كل اللي تعلّمه.",
+     "At the end, a crossword reviews everything they learned."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s19",
+   "tag": "",
+   "phrases": [
+    [
+     112.251,
+     114.731,
+     "ويختار عادة وحدة يبدأ فيها ويا أهله…",
+     "They choose one habit to start with their family."
+    ],
+    [
+     114.811,
+     116.971,
+     "وياخذ بطاقة «مستكشف المال».",
+     "And get a Money Explorer card."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "s20",
+   "tag": "[pause] [strong Kuwaiti accent] [warmly]",
+   "phrases": [
+    [
+     117.2,
+     121.451,
+     "وترى الكتاب ما يطلب أي معلومات شخصية، وماله أي ربط بحساب حقيقي.",
+     "The book asks for no personal information and connects to no real account."
+    ],
+    [
+     121.531,
+     123.851,
+     "ويدعم حملة «لنكن على دراية».",
+     "It supports the Diraya campaign."
+    ]
+   ],
+   "take": 1
+  },
+  {
+   "id": "n02",
+   "take": 2,
+   "tag": "[pause] [strong Kuwaiti accent] [curious]",
+   "phrases": [
+    [
+     16.722,
+     18.962,
+     "زين، وين يلقونه الأهل واليهال؟",
+     "So where do parents and children find it?"
+    ],
+    [
+     19.042,
+     20.402,
+     "نقترح ثلاث أماكن.",
+     "We propose three places.",
+     0.8
+    ],
+    [
+     20.442,
+     24.722,
+     "أول شي، صفحة خاصة بموقع بنك الخليج، ويا صفحة حساب neo.",
+     "First, its own page on the Gulf Bank website, next to the neo account page."
+    ],
+    [
+     24.762,
+     27.122,
+     "ثاني شي، داخل تطبيق بنك الخليج…",
+     "Second, inside the Gulf Bank app."
+    ],
+    [
+     27.202,
+     30.002,
+     "يفتحه ولي الأمر، ويعطي التلفون حق عياله.",
+     "A parent opens it and hands the phone to their children.",
+     0.8
+    ],
+    [
+     30.122,
+     32.562,
+     "وثالث شي، رمز QR بالأفرع…",
+     "Third, a QR code in the branches."
+    ],
+    [
+     32.642,
+     35.042,
+     "يصوّرونه، وينفتح الكتاب على طول.",
+     "They scan it and the book opens straight away.",
+     0.8
+    ],
+    [
+     35.122,
+     39.362,
+     "والكتاب مبني عشان ينحط بالموقع والتطبيق، وما يحتاج تسجيل دخول.",
+     "The book is built to sit in the website and the app, and needs no login."
+    ]
+   ]
+  },
+  {
+   "id": "n03",
+   "take": 2,
+   "tag": "[pause] [strong Kuwaiti accent] [excited]",
+   "phrases": [
+    [
+     39.591,
+     41.042,
+     "وشلون نوصّله حق الناس؟",
+     "And how do we get it to people?"
+    ],
+    [
+     41.122,
+     43.922,
+     "نقترح نطلقه ضمن حملة «لنكن على دراية».",
+     "We propose launching it as part of the Diraya campaign."
+    ],
+    [
+     44.002,
+     48.482,
+     "بحسابات بنك الخليج بمواقع التواصل، بمقاطع قصيرة من ألعاب الكتاب.",
+     "On Gulf Bank's social accounts, with short clips of the book's games."
+    ],
+    [
+     48.602,
+     51.522,
+     "وبرسالة حق أولياء الأمور اللي عندهم حساب neo.",
+     "With a message to parents who have a neo account."
+    ],
+    [
+     51.602,
+     54.882,
+     "وبزيارات المدارس، والفعاليات، وشاشات الأفرع.",
+     "Through school visits, events and branch screens."
+    ],
+    [
+     54.962,
+     57.842,
+     "وعندنا بعد نسخة للطباعة، تتوزّع على اليهال.",
+     "There is also a print edition to hand out to children."
+    ]
+   ]
+  },
+  {
+   "id": "n04",
+   "take": 2,
+   "tag": "[pause] [strong Kuwaiti accent] [warmly]",
+   "phrases": [
+    [
+     57.995,
+     59.602,
+     "وشنو نحتاج عشان نطلقه؟",
+     "What do we need to launch it?"
+    ],
+    [
+     59.642,
+     61.842,
+     "أول شي، موافقتكم على الفكرة.",
+     "First, your approval of the idea."
+    ],
+    [
+     62.002,
+     65.282,
+     "عقبها، مراجعة النصوص من فريق التسويق والالتزام.",
+     "Then a copy review by marketing and compliance."
+    ],
+    [
+     65.322,
+     67.122,
+     "وتأكيد معلومات حساب neo.",
+     "Confirmation of the neo account details."
+    ],
+    [
+     67.202,
+     71.202,
+     "وبالأخير، نجرّبه بالتطبيق والموقع، ونسجّل صوت الصفحات.",
+     "Last, we test it in the app and on the website, and record the page narration."
+    ]
+   ]
+  },
+  {
+   "id": "o01",
+   "take": 3,
+   "tag": "[pause] [strong Kuwaiti accent] [warmly]",
+   "phrases": [
+    [
+     15.202,
+     17.482,
+     "وهذي كانت «رحلة الدينار الصغير».",
+     "That was The Little Dinar Journey."
+    ],
+    [
+     17.682,
+     19.002,
+     "أشكركم على وقتكم…",
+     "Thank you for your time."
+    ],
+    [
+     19.042,
+     21.602,
+     "ويسعدني أسمع رايكم وملاحظاتكم.",
+     "I'd be glad to hear your thoughts and feedback."
+    ]
+   ]
+  }
+ ]
+}

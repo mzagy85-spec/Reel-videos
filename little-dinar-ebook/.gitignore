@@ -2,3 +2,8 @@ node_modules
 .vite
 e2e/out
 *.log
+
+# The narrated pitch video and the pitch deck carry a clone of the presenter's voice and an internal proposal.
+# This repository is public, so they stay out of it.
+docs/presentation/explainer/*.mp4
+docs/presentation/Little-Dinar-Journey-pitch.pptx

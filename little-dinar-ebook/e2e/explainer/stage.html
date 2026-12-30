@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Explainer stage</title>
+<style>
+  @font-face { font-family: Cairo; font-weight: 400; src: url('__FONT_REGULAR__') format('woff2'); }
+  @font-face { font-family: Cairo; font-weight: 600; src: url('__FONT_SEMIBOLD__') format('woff2'); }
+  @font-face { font-family: Cairo; font-weight: 700; src: url('__FONT_BOLD__') format('woff2'); }
+  * { box-sizing: border-box; }
+  /* The stage is laid out at 1280 x 720 and drawn at 150%, so a 1920 x 1080 browser window records it sharp.
+     Everything "fixed" below is fixed to #root, because a transformed element contains its fixed children. */
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #F3F3F3; }
+  #root { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; overflow: hidden; transform: scale(1.5); transform-origin: 0 0;
+    background: #F3F3F3; font-family: Cairo, sans-serif; color: #3F4244; }
+
+  /* The book, in a portrait tablet. The iframe is 720 x 860 CSS px, drawn at 80%. */
+  #tablet { position: absolute; left: 26px; top: 8px; width: 596px; height: 704px; border-radius: 30px; background: #14143a; padding: 8px 10px;
+    box-shadow: 0 10px 30px rgba(2,2,102,.28); }
+  #bookwrap { position: relative; width: 576px; height: 688px; border-radius: 20px; overflow: hidden; background: #fff; }
+  #book { width: 720px; height: 860px; border: 0; transform: scale(.8); transform-origin: 0 0; display: block; }
+  /* Shown for a moment when the video skips to another page, so a jump never looks like a glitch. */
+  #veil { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    opacity: 0; pointer-events: none; transition: opacity .22s; }
+  #veil.on { opacity: 1; }
+  #veil .pg { font-size: 19px; font-weight: 700; color: #fff; background: #CE0000; padding: 4px 18px; border-radius: 999px; }
+  #veil .pa { font-size: 40px; font-weight: 700; color: #00248F; direction: rtl; }
+  #veil .pe { font-size: 22px; font-weight: 600; color: #5F6264; }
+
+  #panel { position: absolute; left: 652px; top: 0; width: 628px; height: 720px; padding: 22px 30px 162px 14px; display: flex; flex-direction: column; }
+  #kicker { align-self: flex-start; background: #CE0000; color: #fff; font-weight: 700; font-size: 15px; padding: 5px 14px; border-radius: 999px; letter-spacing: .2px; }
+  #ptitle { font-size: 31px; font-weight: 700; color: #00248F; line-height: 1.2; margin: 10px 0 0; }
+  #ptitle-ar { font-size: 21px; font-weight: 600; color: #5F6264; direction: rtl; text-align: left; margin: 2px 0 12px; }
+  #items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; flex: 1; min-height: 0; }
+  #items li { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 2px solid #E3E4E6; border-radius: 16px; padding: 10px 16px 10px 12px;
+    opacity: .5; transition: opacity .35s, border-color .35s, box-shadow .35s, transform .35s; }
+  #items li .n { flex: none; width: 38px; height: 38px; border-radius: 50%; background: #B7B9BC; color: #fff; font-weight: 700; font-size: 20px;
+    display: flex; align-items: center; justify-content: center; transition: background .35s; margin-top: 1px; }
+  #items li .tx { min-width: 0; }
+  #items li .h { font-size: 20px; font-weight: 700; color: #00248F; line-height: 1.25; }
+  #items li .s { font-size: 15.5px; font-weight: 600; color: #5F6264; line-height: 1.35; margin-top: 2px; }
+  #items li.on { opacity: 1; border-color: #CE0000; box-shadow: 0 6px 18px rgba(206,0,0,.16); transform: translateX(-6px); }
+  #items li.on .n { background: #CE0000; }
+  #items li.done { opacity: .92; border-color: #40C1AC; }
+  #items li.done .n { background: #40C1AC; }
+  #items.compact { gap: 5px; }
+  #items.compact li { padding: 3px 14px 3px 9px; border-radius: 13px; align-items: center; }
+  #items.compact li .n { width: auto; min-width: 74px; height: 28px; border-radius: 999px; font-size: 14px; padding: 0 10px; margin: 0; }
+  #items.compact li .h { font-size: 16.5px; }
+  #items.compact li .s { display: none; }
+
+  /* Captions: what the voice says, in Arabic and English. */
+  #cap { position: fixed; z-index: 30; left: 666px; width: 584px; bottom: 20px; min-height: 124px; background: #020266; color: #fff; border-radius: 18px;
+    padding: 12px 18px 13px; display: flex; flex-direction: column; justify-content: center; transition: opacity .25s; }
+  #cap.off { opacity: 0; }
+  #cap .who { font-size: 12.5px; font-weight: 700; color: #FFCA36; letter-spacing: .4px; margin-bottom: 3px; }
+  #cap .ar { direction: rtl; text-align: right; font-size: 23px; font-weight: 700; line-height: 1.45; }
+  #cap .en { font-size: 16.5px; font-weight: 600; line-height: 1.4; color: #E9E9E9; margin-top: 4px; }
+  #root.board #cap, #root.carded #cap { left: 150px; width: 980px; bottom: 14px; min-height: 104px; padding: 9px 22px 10px; }
+  #root.board #cap .who, #root.carded #cap .who { display: none; }
+  #root.board #cap .ar, #root.carded #cap .ar { text-align: center; font-size: 24px; }
+  #root.board #cap .en, #root.carded #cap .en { text-align: center; font-size: 17px; margin-top: 2px; }
+  #root.carded #cap { z-index: 110; background: rgba(2,2,102,.92); bottom: 26px; }
+
+  /* Full-screen board for the parts of the pitch that are not a page of the book. */
+  #board { position: fixed; inset: 0; z-index: 20; background: #F3F3F3; padding: 26px 44px 134px; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity .35s; }
+  #board.on { opacity: 1; }
+  #board .bh { display: flex; align-items: center; gap: 10px; }
+  #board .bk { background: #CE0000; color: #fff; font-weight: 700; font-size: 15px; padding: 5px 14px; border-radius: 999px; }
+  #board .btag { border: 2px solid #00248F; color: #00248F; font-weight: 700; font-size: 13px; padding: 3px 12px; border-radius: 999px; letter-spacing: .6px; }
+  #board .bt { font-size: 36px; font-weight: 700; color: #00248F; line-height: 1.2; margin: 8px 0 0; }
+  #board .bta { font-size: 23px; font-weight: 600; color: #5F6264; direction: rtl; text-align: left; margin: 0 0 14px; }
+  #tiles { flex: 1; min-height: 0; display: flex; gap: 18px; align-items: stretch; }
+  .tile { flex: 1; min-width: 0; background: #fff; border: 2px solid #E3E4E6; border-radius: 22px; padding: 14px 16px 14px; display: flex; flex-direction: column;
+    opacity: .38; transform: translateY(10px); transition: opacity .4s, transform .4s, border-color .4s, box-shadow .4s; }
+  .tile.on { opacity: 1; transform: none; border-color: #CE0000; box-shadow: 0 10px 26px rgba(206,0,0,.16); }
+  .tile.done { opacity: 1; transform: none; border-color: #40C1AC; }
+  .tile .art { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .tile .row { display: flex; gap: 10px; align-items: flex-start; min-height: 92px; }
+  .tile .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #B7B9BC; color: #fff; font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: background .4s; }
+  .tile.on .n { background: #CE0000; } .tile.done .n { background: #40C1AC; }
+  .tile .h { font-size: 19px; font-weight: 700; color: #00248F; line-height: 1.25; }
+  .tile .s { font-size: 14.5px; font-weight: 600; color: #5F6264; line-height: 1.35; margin-top: 3px; }
+  .tile .ic { width: 118px; height: 118px; border-radius: 50%; background: #FDECEC; display: flex; align-items: center; justify-content: center; }
+  .tile .ic svg { width: 62px; height: 62px; stroke: #CE0000; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tile.done .ic { background: #E6F7F4; } .tile.done .ic svg { stroke: #1E8E7C; }
+  #tiles.narrow { gap: 12px; }
+  #tiles.icons { align-items: center; }
+  #tiles.icons .tile { height: 318px; flex: 1; }
+  #tiles.narrow .tile { padding: 12px 12px; } #tiles.narrow .tile .h { font-size: 17px; } #tiles.narrow .tile .s { font-size: 13.5px; }
+  #tiles.narrow .tile .row { min-height: 118px; }
+  /* Device mock-ups that hold real screenshots of the book. */
+  .browser { width: 100%; max-width: 330px; border-radius: 12px; border: 2px solid #C9CBCE; overflow: hidden; background: #fff; box-shadow: 0 6px 16px rgba(2,2,102,.12); }
+  .browser .bar { display: flex; align-items: center; gap: 5px; padding: 6px 9px; background: #ECEDEE; }
+  .browser .bar i { width: 8px; height: 8px; border-radius: 50%; background: #B7B9BC; }
+  .browser .bar span { flex: 1; margin-left: 6px; background: #fff; border-radius: 999px; font-size: 11px; font-weight: 600; color: #5F6264; padding: 1px 10px; white-space: nowrap; overflow: hidden; }
+  .browser img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: top; }
+  .phone { height: 258px; aspect-ratio: 9 / 18.2; border-radius: 22px; background: #14143a; padding: 7px 6px; box-shadow: 0 6px 16px rgba(2,2,102,.2); }
+  .phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 16px; }
+  .qr { display: flex; align-items: center; gap: 14px; }
+  .qr .poster { background: #fff; border: 2px solid #C9CBCE; border-radius: 14px; padding: 12px 12px 8px; text-align: center; box-shadow: 0 6px 16px rgba(2,2,102,.12); }
+  .qr .poster svg { display: block; width: 130px; height: 130px; }
+  .qr .poster small { display: block; font-size: 10.5px; font-weight: 700; color: #8A8D90; margin-top: 4px; letter-spacing: .3px; }
+  .qr .phone { height: 196px; }
+  #board .bfoot { font-size: 16px; font-weight: 600; color: #5F6264; margin-top: 10px; min-height: 24px; opacity: 0; transition: opacity .4s; }
+  #board .bfoot.on { opacity: 1; }
+  #board .bfoot b { color: #00248F; }
+
+  /* Pointer: a normal arrow, so it reads as a person using the book. */
+  #cursor { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; transform: translate(330px, 760px); will-change: transform; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); transition: opacity .2s; }
+  #cursor svg { display: block; width: 25px; height: 30px; transform-origin: 3px 2px; transition: transform .12s; }
+  #cursor.down svg { transform: scale(.86); }
+  #cursor.hide { opacity: 0; }
+  .pulse { position: fixed; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: rgba(206,0,0,.18); border: 2px solid rgba(206,0,0,.55); z-index: 49; pointer-events: none;
+    animation: pl .45s ease-out forwards; }
+  @keyframes pl { from { transform: scale(.5); opacity: 1; } to { transform: scale(3.4); opacity: 0; } }
+  /* Outline around the part of the page the voice is talking about. */
+  #ring { position: fixed; z-index: 40; pointer-events: none; border: 3px solid #CE0000; border-radius: 14px; box-shadow: 0 0 0 5px rgba(206,0,0,.16); opacity: 0; transition: opacity .3s; }
+  #ring.on { opacity: 1; }
+
+  #card { position: fixed; inset: 0; z-index: 100; background: #EF2B2D; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; opacity: 0; pointer-events: none; transition: opacity .4s; padding: 0 120px 60px; }
+  #card.on { opacity: 1; }
+  #card img { height: 62px; margin-bottom: 30px; }
+  #card .k { font-size: 21px; font-weight: 700; background: #fff; color: #CE0000; padding: 5px 20px; border-radius: 999px; margin-bottom: 18px; }
+  #card .a { font-size: 66px; font-weight: 700; direction: rtl; line-height: 1.25; }
+  #card .t { font-size: 38px; font-weight: 700; line-height: 1.25; margin-top: 6px; }
+  #card .s { font-size: 23px; font-weight: 600; margin-top: 20px; line-height: 1.5; opacity: .96; }
+  #card .f { position: absolute; top: 26px; left: 0; right: 0; font-size: 15px; font-weight: 600; opacity: .92; letter-spacing: .3px; }
+</style>
+</head>
+<body>
+<div id="root">
+<div id="tablet"><div id="bookwrap"><iframe id="book" name="book" src="__BOOK_URL__" title="The Little Dinar Journey"></iframe>
+  <div id="veil"><div class="pg"></div><div class="pa"></div><div class="pe"></div></div></div></div>
+<div id="panel">
+  <div id="kicker"></div>
+  <h1 id="ptitle"></h1>
+  <div id="ptitle-ar"></div>
+  <ol id="items"></ol>
+</div>
+<div id="board"><div class="bh"><span class="bk"></span><span class="btag"></span></div><h1 class="bt"></h1><div class="bta"></div><div id="tiles"></div><div class="bfoot"></div></div>
+<div id="cap" class="off"><div class="who">VOICE-OVER · KUWAITI ARABIC</div><div class="ar"></div><div class="en"></div></div>
+<div id="ring"></div>
+<div id="cursor" class="hide"><svg viewBox="0 0 18 22"><path d="M2.6 1.9c0-.8.9-1.2 1.5-.7l11.1 9.4c.6.5.3 1.5-.5 1.6l-4.5.4 2.6 5.8c.25.55 0 1.2-.55 1.45l-1.35.6c-.55.25-1.2 0-1.45-.55l-2.6-5.9-3.4 3.1c-.6.55-1.6.15-1.6-.7z" fill="#111318" stroke="#fff" stroke-width="1.4"/></svg></div>
+<div id="card"><img alt="" src="__LOGO_WHITE__"><div class="k"></div><div class="a"></div><div class="t"></div><div class="s"></div><div class="f"></div></div>
+</div>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const root = $('#root');
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const timers = [];
+  const ICONS = {
+    megaphone: '<path d="M3 10v4h3l8 4V6L6 10H3z"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5"/><path d="M7 14.5l1 4.5h2.2l-.8-3.7"/>',
+    share: '<circle cx="6" cy="12" r="2.4"/><circle cx="17" cy="6" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="M8.2 11l6.6-3.9M8.2 13l6.6 3.9"/>',
+    mail: '<rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M4 7.5l8 6 8-6"/>',
+    school: '<path d="M3 10l9-5 9 5"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/><path d="M12 5V2.5h3"/>',
+    printer: '<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><rect x="7" y="14" width="10" height="6" rx="1"/>',
+    check: '<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.8L16.2 9.5"/>',
+    review: '<path d="M6 3.5h9l3.5 3.5V20.5H6z"/><path d="M9 10h6M9 13.5h6M9 17h3.5"/>',
+    card: '<rect x="3" y="6" width="18" height="12.5" rx="2.4"/><path d="M3 10h18"/><path d="M6.5 14.5h4"/>',
+    devices: '<rect x="2.5" y="5" width="13" height="9.5" rx="1.6"/><path d="M6 18h6M9 14.5V18"/><rect x="16" y="9" width="5.5" height="10.5" rx="1.4"/>',
+  };
+  // A grid that only looks like a QR code. It does not encode anything.
+  const fakeQr = () => {
+    let s = 20260101, out = '<rect width="25" height="25" fill="#fff"/>';
+    const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
+    const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#14143a"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#14143a"/>`;
+    for (let y = 2; y < 23; y++) for (let x = 2; x < 23; x++) {
+      const inFinder = (x < 10 && y < 10) || (x > 14 && y < 10) || (x < 10 && y > 14);
+      if (!inFinder && rnd() > .52) out += `<rect x="${x}" y="${y}" width="1" height="1" fill="#14143a"/>`;
+    }
+    return `<svg viewBox="0 0 25 25">${out}${finder(2, 2)}${finder(16, 2)}${finder(2, 16)}</svg>`;
+  };
+  const art = (a) => {
+    const box = el('div', 'art');
+    if (a.type === 'icon') { const c = el('div', 'ic'); c.innerHTML = `<svg viewBox="0 0 24 24">${ICONS[a.name]}</svg>`; box.appendChild(c); }
+    if (a.type === 'browser') { const b = el('div', 'browser'); const bar = el('div', 'bar'); bar.append(el('i'), el('i'), el('i'), el('span', '', a.label)); const img = el('img'); img.src = a.img; b.append(bar, img); box.appendChild(b); }
+    if (a.type === 'phone') { const p = el('div', 'phone'); const img = el('img'); img.src = a.img; p.appendChild(img); box.appendChild(p); }
+    if (a.type === 'qr') { const q = el('div', 'qr'); const po = el('div', 'poster'); po.innerHTML = fakeQr() + '<small>SAMPLE, NOT A LIVE CODE</small>'; const p = el('div', 'phone'); const img = el('img'); img.src = a.img; p.appendChild(img); q.append(po, p); box.appendChild(q); }
+    return box;
+  };
+  const cur = { x: 330, y: 760 };
+  // All coordinates are stage pixels (1280 x 720), before the 150% scale.
+  window.stage = {
+    part(p) {
+      $('#kicker').textContent = p.kicker; $('#ptitle').textContent = p.title; $('#ptitle-ar').textContent = p.ar || '';
+      const ol = $('#items'); ol.className = p.compact ? 'compact' : ''; ol.innerHTML = '';
+      p.items.forEach((it, i) => {
+        const li = el('li'); const tx = el('div', 'tx'); tx.appendChild(el('div', 'h', it.h)); if (it.s) tx.appendChild(el('div', 's', it.s));
+        li.append(el('span', 'n', it.n ?? String(i + 1)), tx); ol.appendChild(li);
+      });
+    },
+    // Item i (1-based) becomes the current one; earlier items are marked done. 0 clears, 99 marks all done.
+    step(i) { document.querySelectorAll('#items li').forEach((li, k) => { li.classList.toggle('on', k + 1 === i); li.classList.toggle('done', k + 1 < i); }); },
+    board(b) {
+      $('#board .bk').textContent = b.kicker; const tag = $('#board .btag'); tag.textContent = b.tag || ''; tag.style.display = b.tag ? '' : 'none';
+      $('#board .bt').textContent = b.title; $('#board .bta').textContent = b.ar || ''; const f = $('#board .bfoot'); f.innerHTML = ''; f.classList.remove('on');
+      const box = $('#tiles'); box.innerHTML = ''; box.className = b.tiles.length > 4 ? 'narrow' : '';
+      b.tiles.forEach((t, i) => { const d = el('div', 'tile'); d.appendChild(art(t.art)); const row = el('div', 'row'); const tx = el('div'); tx.append(el('div', 'h', t.h), el('div', 's', t.s)); row.append(el('span', 'n', String(i + 1)), tx); d.appendChild(row); box.appendChild(d); });
+      root.classList.add('board'); $('#board').classList.add('on');
+    },
+    tile(i) { document.querySelectorAll('.tile').forEach((t, k) => { t.classList.toggle('on', k + 1 === i); t.classList.toggle('done', k + 1 < i); }); },
+    foot(html) { const f = $('#board .bfoot'); f.innerHTML = html; f.classList.add('on'); },
+    unboard() { $('#board').classList.remove('on'); root.classList.remove('board'); },
+    caption(ar, en) { const c = $('#cap'); if (!ar) { c.classList.add('off'); return; } c.querySelector('.ar').textContent = ar; c.querySelector('.en').textContent = en; c.classList.remove('off'); },
+    // Show each phrase of a scene when its audio starts. lead = seconds until the scene's audio begins.
+    captions(phrases, lead) {
+      timers.splice(0).forEach(clearTimeout);
+      phrases.forEach((p) => timers.push(setTimeout(() => this.caption(p.ar, p.en), Math.max(0, (lead + p.t) * 1000))));
+    },
+    // Glide the pointer to a point. Returns the seconds the move takes, so the recorder can wait for it.
+    move(x, y, mode) {
+      const c = $('#cursor'); const d = Math.hypot(x - cur.x, y - cur.y); const instant = mode === 'instant';
+      const dur = instant ? 0 : mode === 'rapid' ? (d < 3 ? 0 : Math.min(.3, Math.max(.12, .08 + d / 1400)))
+        : mode === 'fast' ? Math.min(.5, Math.max(.2, .14 + d / 1400)) : Math.min(1.1, Math.max(.45, .4 + d / 1400));
+      c.classList.remove('hide'); c.style.transition = instant ? 'none' : `transform ${dur}s cubic-bezier(.45,0,.55,1), opacity .2s`;
+      c.style.transform = `translate(${x - 3.6}px, ${y - 2.6}px)`; cur.x = x; cur.y = y; return dur;
+    },
+    hideCursor() { $('#cursor').classList.add('hide'); },
+    press(on) { $('#cursor').classList.toggle('down', on); },
+    pulse(x, y) { const r = el('div', 'pulse'); r.style.left = x + 'px'; r.style.top = y + 'px'; root.appendChild(r); setTimeout(() => r.remove(), 520); },
+    ring(r) { const g = $('#ring'); if (!r) { g.classList.remove('on'); return; } Object.assign(g.style, { left: r.x - 6 + 'px', top: r.y - 6 + 'px', width: r.w + 12 + 'px', height: r.h + 12 + 'px' }); g.classList.add('on'); },
+    veil(v) { const e = $('#veil'); if (!v) { e.classList.remove('on'); return; } e.querySelector('.pg').textContent = v.pg; e.querySelector('.pa').textContent = v.ar; e.querySelector('.pe').textContent = v.en; e.classList.add('on'); },
+    card(c) { const e = $('#card'); const set = (s, v) => { const n = e.querySelector(s); n.textContent = v || ''; n.style.display = v ? '' : 'none'; };
+      set('.k', c.k); set('.a', c.a); set('.t', c.t); set('.s', c.s); set('.f', c.f); e.querySelector('img').style.display = c.logo ? '' : 'none'; e.classList.add('on'); root.classList.add('carded'); },
+    uncard() { $('#card').classList.remove('on'); root.classList.remove('carded'); },
+  };
+})();
+</script>
+</body>
+</html>
