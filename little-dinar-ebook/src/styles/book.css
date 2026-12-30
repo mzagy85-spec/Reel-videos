@@ -41,6 +41,11 @@
 .dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--gb-grey-graphic); }
 .dot.is-stamped { background: var(--gb-blue); }
 .dot.is-current { background: var(--gb-red-2); transform: scale(1.35); }
+/* Prototype builds only: pages that are left out, and the strip that says so. */
+.dot.is-out { opacity: .35; transform: scale(.7); }
+.proto-bar { margin: 0; padding: 5px 12px; text-align: center; font-size: .82rem; font-weight: 700; color: var(--gb-blue); background: #EEF1FA; border-block-end: 1px solid var(--line); }
+.toc-item.is-out { color: var(--gb-grey); background: var(--gb-grey-bg); cursor: default; }
+.toc-out { flex: none; font-size: .78rem; font-weight: 600; }
 
 /* ---------- Spread: one numbered page at a time ---------- */
 .page { animation: none; }

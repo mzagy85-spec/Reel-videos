@@ -180,7 +180,8 @@ button.map-slot { outline-offset: -4px; }
 .tray-piece .map-piece-art { aspect-ratio: 1; border-radius: 10px; overflow: hidden; }
 .tray-piece.is-selected { border-color: var(--gb-red-2); box-shadow: 0 0 0 3px #FDE3E3; }
 .tray-label { display: flex; align-items: center; gap: 4px; justify-content: center; font-weight: 700; font-size: .82rem; color: var(--gb-blue); }
-.drag-ghost { position: fixed; inset-block-start: 0; inset-inline-start: 0; left: 0; top: 0; inline-size: 100px; block-size: 100px; z-index: 100; pointer-events: none; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.25); opacity: .92; }
+/* Physical left/top on purpose: the script moves the ghost with clientX/clientY, which count from the left in both languages. */
+.drag-ghost { position: fixed; left: 0; right: auto; top: 0; inline-size: 100px; block-size: 100px; z-index: 100; pointer-events: none; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.25); opacity: .92; }
 .map-tray { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 .place-list { list-style: none; padding: 0; display: grid; gap: 6px; }
 .place-list li { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--gb-blue); }

@@ -4,6 +4,7 @@ import { useBook } from '../state/store';
 import { pages } from '../content/pages';
 import { ui } from '../content/copy';
 import { Icon } from './Icons';
+import { inBook, prototypeCopy } from '../lib/prototype';
 
 export function ContentsDrawer({ open, onClose, onGo }: { open: boolean; onClose: () => void; onGo: (n: number) => void }) {
   const { t } = useT();
@@ -13,6 +14,17 @@ export function ContentsDrawer({ open, onClose, onGo }: { open: boolean; onClose
       <ol className="toc">
         {pages.map((p) => {
           const stamped = p.number > 1 && !!state.concepts[p.concept];
+          if (!inBook(p.number)) {
+            return (
+              <li key={p.pageId}>
+                <button type="button" className="toc-item is-out" disabled>
+                  <span className="toc-num">{p.number}</span>
+                  <span className="toc-label">{t(p.navLabel)}</span>
+                  <span className="toc-out">{t(prototypeCopy.fullBook)}</span>
+                </button>
+              </li>
+            );
+          }
           return (
             <li key={p.pageId}>
               <button type="button" className={`toc-item ${p.number === state.page ? 'is-current' : ''}`} onClick={() => onGo(p.number)} aria-current={p.number === state.page ? 'page' : undefined}>

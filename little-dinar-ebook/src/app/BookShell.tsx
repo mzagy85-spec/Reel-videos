@@ -13,6 +13,7 @@ import { Logo } from './Brand';
 import { listenToHost, readHostConfig, sendToHost } from '../lib/host';
 import { playEffect, stopNarration, suspendAll } from '../lib/audio';
 import { PrintEdition } from './PrintEdition';
+import { PROTOTYPE_PAGES, inBook, resolvePage, prototypeCopy } from '../lib/prototype';
 
 export type DrawerId = 'contents' | 'settings' | 'parents' | null;
 
@@ -20,7 +21,7 @@ function pageFromHash(): number | null {
   const m = /^#\/page\/(\d{1,2})$/.exec(window.location.hash);
   if (!m) return null;
   const n = Number(m[1]);
-  return n >= 1 && n <= TOTAL_PAGES ? n : null;
+  return n >= 1 && n <= TOTAL_PAGES && inBook(n) ? n : null;
 }
 
 export function BookShell() {
@@ -58,6 +59,7 @@ export function BookShell() {
   useEffect(() => {
     const fromHash = pageFromHash();
     if (fromHash && fromHash !== state.page) dispatch({ type: 'goto', page: fromHash });
+    else if (!fromHash && PROTOTYPE_PAGES && !inBook(state.page)) dispatch({ type: 'goto', page: PROTOTYPE_PAGES[0] });
     const onHash = () => {
       const n = pageFromHash();
       if (n) { userNavigated.current = true; dispatch({ type: 'goto', page: n }); }
@@ -102,11 +104,14 @@ export function BookShell() {
   }, []);
 
   const go = useCallback((n: number) => {
-    if (n < 1 || n > TOTAL_PAGES) return;
+    const target = resolvePage(state.page, n, TOTAL_PAGES);
+    if (target === null) return;
     userNavigated.current = true;
     playEffect('page', state.settings.effects);
-    dispatch({ type: 'goto', page: n });
-  }, [dispatch, state.settings.effects]);
+    dispatch({ type: 'goto', page: target });
+  }, [dispatch, state.page, state.settings.effects]);
+  const hasPrev = resolvePage(state.page, state.page - 1, TOTAL_PAGES) !== null;
+  const hasNext = resolvePage(state.page, state.page + 1, TOTAL_PAGES) !== null;
 
   // Keyboard page turning only when focus is not inside an input or activity control.
   useEffect(() => {
@@ -149,22 +154,26 @@ export function BookShell() {
         </div>
       </header>
 
+      {PROTOTYPE_PAGES ? (
+        <p className="proto-bar">{t(prototypeCopy.banner, { n: PROTOTYPE_PAGES.length })}</p>
+      ) : null}
+
       <main className="book-main" id="main">
         <PageRenderer key={page.pageId} page={page} onGo={go} />
       </main>
 
       <nav className="pager" aria-label={locale === 'ar' ? 'التنقل بين الصفحات' : 'Page navigation'}>
-        <button type="button" className="pager-btn" onClick={() => go(state.page - 1)} disabled={state.page === 1} aria-label={t(ui.previous)}>
+        <button type="button" className="pager-btn" onClick={() => go(state.page - 1)} disabled={!hasPrev} aria-label={t(ui.previous)}>
           <Icon name={dir === 'rtl' ? 'next' : 'prev'} /><span>{t(ui.prevShort)}</span>
         </button>
         <div className="pager-status">
           <span className="pager-count">{t(ui.pageOf, { n: state.page, total: TOTAL_PAGES })}</span>
           <span className="pager-dots" aria-hidden="true">
-            {pages.map((p) => <span key={p.pageId} className={`dot ${p.number === state.page ? 'is-current' : ''} ${state.concepts[p.concept] && p.number !== 1 ? 'is-stamped' : ''}`} />)}
+            {pages.map((p) => <span key={p.pageId} className={`dot ${p.number === state.page ? 'is-current' : ''} ${state.concepts[p.concept] && p.number !== 1 ? 'is-stamped' : ''} ${inBook(p.number) ? '' : 'is-out'}`} />)}
           </span>
           <span className="visually-hidden">{t(ui.stamps)}: {t(ui.stampsCount, { n: stampCount, total: 14 })}</span>
         </div>
-        <button type="button" className="pager-btn pager-next" onClick={() => go(state.page + 1)} disabled={state.page === TOTAL_PAGES} aria-label={t(ui.next)}>
+        <button type="button" className="pager-btn pager-next" onClick={() => go(state.page + 1)} disabled={!hasNext} aria-label={t(ui.next)}>
           <span>{t(ui.nextShort)}</span><Icon name={dir === 'rtl' ? 'prev' : 'next'} />
         </button>
       </nav>

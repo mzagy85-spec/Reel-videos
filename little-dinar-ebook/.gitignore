@@ -7,3 +7,7 @@ e2e/out
 # This repository is public, so they stay out of it.
 docs/presentation/explainer/*.mp4
 docs/presentation/Little-Dinar-Journey-pitch.pptx
+
+# The single-file demo prototype is a build product. It is delivered directly, like the video and the deck.
+dist-prototype
+docs/presentation/prototype/*.html
